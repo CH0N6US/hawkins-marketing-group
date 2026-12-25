@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hawkins Marketing Group</title>
+<meta name="claude:search" content="Recruiting landing page for Hawkins Marketing Group, a door-to-door sales team that sells Fox Pest Control service in Daphne, Alabama. Visitors scroll through what the job is, what new reps earn, the hard parts, the paid trips and the housing, then book a 15-minute video call. Dark, modern page with very large type, amber accents, a hawk logo and sections that animate in on scroll. Also a summer sales job page or careers page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a night-shift film title sequence. Near-black field, poster-scale grotesk, one amber voice set in italic serif. Each big idea owns a screen and arrives on scroll. */
+:root{
+  color-scheme: dark;
+  --bg:#06080c;
+  --bg-2:#0c1017;
+  --fg:#f3f0e9;
+  --dim:#8d929c;
+  --faint:#4a4f59;
+  --line:rgba(255,255,255,.11);
+  --amber:#f0a528;
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.19,.82,.16,1);
+  --pad:clamp(20px,4.5vw,64px);
+}
+*{box-sizing:border-box}
+html{background:var(--bg);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:2px}
+::selection{background:var(--amber);color:#111}
+
+h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;letter-spacing:-.035em;line-height:.92;text-wrap:balance}
+h1{font-size:clamp(52px,11.4vw,188px)}
+h2{font-size:clamp(42px,8vw,128px)}
+h3{font-size:clamp(26px,3vw,40px);letter-spacing:-.02em;line-height:1}
+em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--amber);letter-spacing:-.01em}
+h1 em,h2 em{font-size:1.06em}
+.label{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:500}
+.label b{color:var(--amber);font-weight:500;margin-right:14px;font-variant-numeric:tabular-nums}
+.lede{font-size:clamp(18px,1.6vw,23px);line-height:1.5;color:#cfd0cd;max-width:34em}
+.shell{padding:0 var(--pad)}
+section{position:relative}
+.block{padding-block:clamp(90px,14vw,210px)}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+
+/* atmosphere */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--amber);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--pad);background:linear-gradient(180deg,rgba(6,8,12,.86),rgba(6,8,12,0))}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.02em;line-height:1;display:block}
+.brand span{display:block;font-family:var(--serif);font-style:italic;font-size:14px;line-height:1;color:var(--amber);margin-top:3px}
+.pill{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px;line-height:1;padding:13px 20px;border-radius:999px;background:var(--fg);color:#0a0c10;transition:background .3s var(--ease),transform .3s var(--ease)}
+.pill:hover{background:var(--amber)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);transition:background .3s}
+.pill:hover .dot{background:#0a0c10}
+.pill.big{font-size:clamp(17px,1.5vw,21px);padding:22px 34px;background:var(--amber)}
+.pill.big:hover{background:var(--fg)}
+.pill.big .dot{background:#0a0c10}
+.pill.line{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.pill.line:hover{box-shadow:inset 0 0 0 1px var(--fg);background:transparent}
+.pill.line .dot{display:none}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) clamp(26px,4vw,48px);overflow:hidden}
+.glow{position:absolute;inset:-20% -10% auto auto;width:min(980px,110vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(240,165,40,.26),rgba(240,165,40,.07) 46%,transparent 72%);filter:blur(10px);transform:translate3d(var(--gx,0px),var(--gy,0px),0);animation:drift 16s ease-in-out infinite alternate;pointer-events:none}
+.glow.two{inset:auto auto -45% -25%;background:radial-gradient(closest-side,rgba(60,105,190,.24),transparent 70%);animation-duration:22s;animation-direction:alternate-reverse}
+@keyframes drift{from{scale:1;translate:0 0}to{scale:1.14;translate:-5% 6%}}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,12,.82) 0%,rgba(6,8,12,.38) 34%,rgba(6,8,12,.74) 70%,#06080c 100%),url(img/bay-sunset.jpg) center 42%/cover no-repeat;pointer-events:none}
+.hero > :not(.glow):not(.hero-bg){position:relative}
+.hero .label{margin-bottom:clamp(20px,3vw,38px)}
+.hero-foot{display:grid;grid-template-columns:1.1fr auto;gap:28px 56px;align-items:end;margin-top:clamp(28px,4vw,56px);padding-top:clamp(22px,3vw,36px);border-top:1px solid var(--line)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+
+/* marquee */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:slide 38s linear infinite;font-family:var(--display);font-weight:500;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.marquee i{font-style:normal;color:var(--amber);margin:0 26px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* scrub statement */
+.statement{font-family:var(--display);font-weight:700;font-size:clamp(34px,6.2vw,104px);line-height:1;letter-spacing:-.035em;max-width:16em}
+.statement .sw{transition:opacity .25s linear}
+
+/* money */
+.money-top{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,5vw,80px);align-items:end}
+.giant{font-family:var(--display);font-weight:800;font-size:clamp(120px,27vw,440px);line-height:.78;letter-spacing:-.06em;color:var(--amber);font-variant-numeric:tabular-nums;margin-left:-.04em}
+.ladder{list-style:none;margin:clamp(60px,9vw,130px) 0 0;padding:0}
+.rung{display:grid;grid-template-columns:minmax(150px,1fr) 2.4fr auto;gap:clamp(14px,3vw,44px);align-items:center;padding:clamp(20px,2.6vw,34px) 0;border-top:1px solid var(--line)}
+.rung:last-child{border-bottom:1px solid var(--line)}
+.rung .sold{font-size:15px;color:var(--dim);line-height:1.35}
+.rung .sold b{display:block;color:var(--fg);font-weight:500;font-size:clamp(17px,1.5vw,21px)}
+.rung .track{height:2px;background:var(--line);position:relative}
+.rung .track i{position:absolute;inset:0 auto 0 0;background:var(--amber);width:var(--w)}
+.rung .earn{font-family:var(--display);font-weight:800;font-size:clamp(34px,5.4vw,84px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;text-align:right}
+.rung .earn small{display:block;font-family:var(--body);font-weight:400;font-size:13.5px;letter-spacing:0;color:var(--dim);margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,4vw,60px);margin-top:clamp(50px,7vw,100px)}
+.fact b{font-family:var(--display);font-weight:700;font-size:clamp(26px,2.9vw,42px);letter-spacing:-.03em;line-height:1;display:block;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.fact span{font-size:15.5px;color:var(--dim);line-height:1.55;display:block}
+.fine{font-size:13.5px;color:var(--faint);margin-top:clamp(36px,5vw,64px);max-width:60em}
+
+/* hard part */
+.hard{background:var(--bg-2)}
+.hard-head{display:grid;grid-template-columns:1.3fr 1fr;gap:28px 60px;align-items:end}
+.truths{list-style:none;margin:clamp(50px,8vw,110px) 0 0;padding:0;counter-reset:t}
+.truths li{counter-increment:t;display:grid;grid-template-columns:clamp(46px,7vw,110px) 1fr;gap:16px;align-items:baseline;padding:clamp(18px,2.4vw,34px) 0;border-top:1px solid var(--line);font-family:var(--display);font-weight:500;font-size:clamp(22px,3.5vw,54px);letter-spacing:-.03em;line-height:1.06}
+.truths li:last-child{border-bottom:1px solid var(--line)}
+.truths li::before{content:"0" counter(t);font-family:var(--body);font-size:13px;letter-spacing:.16em;color:var(--amber);font-weight:500}
+
+/* trips: pinned horizontal track */
+.hx{height:560vh}
+.hx-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.hx-track{display:flex;gap:clamp(28px,5vw,90px);padding:0 var(--pad);will-change:transform}
+.panel{flex:none;width:min(78vw,1040px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.panel.intro{width:min(70vw,820px)}
+.place{font-family:var(--display);font-weight:800;font-size:clamp(60px,17vw,300px);letter-spacing:-.055em;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(243,240,233,.6);margin-left:-.03em}
+.panel.earned .place{-webkit-text-stroke-color:var(--amber)}
+.panel p.for{font-size:clamp(18px,1.7vw,24px);color:var(--fg);max-width:24em}
+.panel p.paid{font-family:var(--serif);font-style:italic;font-size:clamp(26px,2.6vw,40px);color:var(--amber);line-height:1}
+.stop{flex:none;width:min(84vw,1180px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:center}
+.stop .ph,.frame .ph{aspect-ratio:auto;height:min(70vh,640px)}
+.stop .txt{display:flex;flex-direction:column;gap:22px;min-width:0}
+.stop .place{font-size:clamp(56px,10vw,170px)}
+.stop.earned .place{-webkit-text-stroke-color:var(--amber)}
+.stop p.for{font-size:clamp(18px,1.7vw,24px);color:var(--fg);max-width:22em}
+.stop p.paid{font-family:var(--serif);font-style:italic;font-size:clamp(26px,2.6vw,40px);color:var(--amber);line-height:1}
+.frame{flex:none;width:min(84vw,1180px);position:relative}
+.frame .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(6,8,12,.86))}
+.frame .over{position:absolute;left:clamp(18px,3vw,44px);right:clamp(18px,3vw,44px);bottom:clamp(18px,3vw,44px)}
+.frame .over b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(32px,5.4vw,84px);letter-spacing:-.035em;line-height:1}
+.frame .over b em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--amber);letter-spacing:-.01em}
+.frame .over span{display:block;margin-top:14px;font-size:clamp(15px,1.4vw,19px);color:var(--fg)}
+.tease{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);align-items:center}
+.tease .ph{aspect-ratio:4/5}
+.duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:clamp(40px,6vw,90px)}
+.duo figure{margin:0;display:flex;flex-direction:column}
+.duo .ph{aspect-ratio:auto;flex:1;min-height:clamp(240px,40vw,520px)}
+.shots{width:min(88vw,1240px);display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;align-items:stretch}
+.shots figure{margin:0;display:flex;flex-direction:column}
+.shots figcaption,.cap{font-size:13px;color:var(--dim);margin-top:12px}
+
+/* photos */
+.ph{overflow:hidden;border-radius:3px;background:var(--bg-2);aspect-ratio:3/2;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);transform-origin:50% 32%;filter:grayscale(1) contrast(1.08) brightness(.86);transition:filter .7s var(--ease)}
+.ph:hover img{filter:none}
+.ph.tall{aspect-ratio:4/5}
+.ph.full img{transform:none;filter:contrast(1.04) brightness(.9)}
+.ph.wide{aspect-ratio:2/1}
+.ph.wide img{object-position:50% 34%}
+.shots .ph{flex:1;aspect-ratio:auto;min-height:38vh}
+
+/* daphne */
+.spec{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(30px,6vw,110px);align-items:start}
+.rows{border-top:1px solid var(--line)}
+.rows div{display:grid;grid-template-columns:minmax(96px,150px) 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rows dt,.rows .k{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);padding-top:5px}
+.rows .v{font-size:clamp(17px,1.4vw,20px);color:#dcdcd7}
+
+/* trainer */
+.trainer{background:var(--bg-2)}
+.who{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,110px);align-items:start}
+.quote{font-family:var(--display);font-weight:500;font-size:clamp(25px,3.3vw,52px);line-height:1.1;letter-spacing:-.03em}
+.by{font-size:14px;color:var(--dim);margin-top:22px;letter-spacing:.04em}
+.record > div{min-width:0}
+.record{margin-top:clamp(50px,8vw,120px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,70px);align-items:end;padding-top:clamp(30px,4vw,56px);border-top:1px solid var(--line)}
+.record .n{font-family:var(--display);font-weight:800;font-size:clamp(78px,15vw,250px);letter-spacing:-.06em;line-height:.8;font-variant-numeric:tabular-nums}
+.record .n sup{font-size:.4em;color:var(--amber);vertical-align:top;line-height:1.2;margin-left:.04em}
+
+/* faq */
+.faq{margin-top:clamp(40px,6vw,90px);border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(20px,2.4vw,32px) 0;font-family:var(--display);font-weight:500;font-size:clamp(21px,2.5vw,36px);letter-spacing:-.025em;line-height:1.1;transition:color .3s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--amber)}
+.faq summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(var(--fg),var(--fg)) center/100% 1.5px no-repeat,linear-gradient(var(--fg),var(--fg)) center/1.5px 100% no-repeat;transition:transform .45s var(--ease)}
+.faq details[open] summary::after{transform:rotate(135deg)}
+.faq details p{color:#c3c5c4;font-size:clamp(17px,1.4vw,20px);max-width:38em;padding:0 0 clamp(22px,2.6vw,34px)}
+
+/* final */
+.final{min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:120px var(--pad) 60px}
+.final h2{font-size:clamp(56px,13vw,230px)}
+.final-foot{display:grid;grid-template-columns:auto 1fr;gap:28px 70px;align-items:center;margin-top:clamp(34px,5vw,70px)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.steps li{counter-increment:s;font-size:15.5px;color:var(--dim);line-height:1.5;border-top:1px solid var(--line);padding-top:14px}
+.steps li::before{content:"0" counter(s);display:block;color:var(--amber);font-size:12.5px;letter-spacing:.16em;margin-bottom:8px}
+.phone{margin-top:26px;color:var(--dim);font-size:15.5px}
+.phone b{color:var(--fg);font-weight:500;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:30px var(--pad) 44px;font-size:13px;color:var(--faint);line-height:1.6;display:grid;grid-template-columns:1fr 1fr;gap:16px 60px}
+
+/* ---------- motion (only when scripts run and motion is allowed) ---------- */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .07em .16em 0;margin:-.1em -.07em -.16em 0}
+.wi{display:inline-block}
+.js [data-split] .wi{transform:translateY(115%) rotate(4deg);transform-origin:0 100%;transition:transform 1.15s var(--ease);transition-delay:calc(var(--i,0)*42ms)}
+.js [data-split].in .wi{transform:none}
+.js [data-r]{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+.js [data-r].in{opacity:1;transform:none}
+.js .ph[data-r]{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease);transition-delay:calc(var(--d,0)*110ms)}
+.js .ph[data-r].in{clip-path:inset(0)}
+.js .rung .track i{width:0;transition:width 1.5s var(--ease) .2s}
+.js .rung.in .track i{width:var(--w)}
+.js .truths li{opacity:.16;transition:opacity .6s linear}
+.js .truths li.in{opacity:1}
+
+/* reduced motion: things still arrive on scroll, but by fading only */
+.calm [data-split] .wi{transform:none;opacity:0;transition:opacity .9s ease;transition-delay:calc(var(--i,0)*30ms)}
+.calm [data-split].in .wi{opacity:1}
+.calm [data-r]{transform:none}
+.calm .ph[data-r]{clip-path:none;opacity:0;transition:opacity 1s ease}
+.calm .ph[data-r].in{opacity:1}
+.calm .rung .track i{transition:none;width:var(--w)}
+.calm .glow,.calm .marquee div{animation:none}
+@media (prefers-reduced-motion:reduce){
+  .pill,.ph img{transition:none}
+}
+
+/* no pinning on small screens or reduced motion: the track becomes a plain stack */
+.hx.flat{overflow:hidden;height:auto;padding:clamp(80px,14vw,140px) 0}
+.hx.flat .hx-pin{position:static;height:auto;overflow:visible;display:block}
+.hx.flat .hx-track{flex-direction:column;gap:64px;transform:none !important}
+.hx.flat .panel,.hx.flat .shots,.hx.flat .stop,.hx.flat .frame{width:100%}
+
+@media (max-width:860px){
+  .stop,.tease,.duo{grid-template-columns:1fr}
+  .stop .ph{height:auto;aspect-ratio:4/5}
+  .frame .ph{height:auto;aspect-ratio:4/5}
+  .duo .ph{min-height:0;aspect-ratio:4/3}
+  .hero-foot,.money-top,.hard-head,.spec,.who,.record,.final-foot,footer{grid-template-columns:1fr}
+  .cta-row{justify-content:flex-start}
+  .facts,.steps{grid-template-columns:1fr}
+  .rung{grid-template-columns:1fr auto;row-gap:14px}
+  .rung .track{grid-column:1/-1;order:3}
+  .shots{grid-template-columns:1fr 1fr}
+  .shots figure:first-child{grid-column:1/-1}
+  .shots .ph{min-height:0;aspect-ratio:3/2}
+  .brand span{display:none}
+  .nav .pill{padding:11px 16px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a class="brand" href="#top" aria-label="Hawkins Marketing Group">
+    <svg viewBox="10 5 94 94" aria-hidden="true">
+      <polygon fill="#f3f0e9" points="22,95 16,70 18,48 28,28 44,15 62,10 78,15 90,30 82,46 70,52 62,62 60,78 66,95"/>
+      <polygon fill="#f0a528" points="90,30 99,40 98,56 91,66 92,52 86,46 82,46"/>
+      <polygon fill="#06080c" points="60,30 80,27 74,37 64,37"/>
+      <polygon fill="#06080c" points="30,60 50,72 48,76 29,66"/>
+      <polygon fill="#06080c" points="28,76 52,88 51,92 28,82"/>
+    </svg>
+    <div><b>HAWKINS</b><span>Marketing Group</span></div>
+  </a>
+  <a class="pill" href="https://calendar.app.google/nNnfCSTSmJgPRYr7A"><span class="dot"></span>Book a call</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="glow two" aria-hidden="true"></div>
+  <p class="label" data-r>Door-to-door sales &nbsp;·&nbsp; Daphne, Alabama &nbsp;·&nbsp; 2027</p>
+  <h1 data-split data-hero>The hardest summer job you can take. <em>It pays like it.</em></h1>
+  <div class="hero-foot">
+    <p class="lede" data-r style="--d:5">Door-to-door sales for Fox Pest Control. Commission only. New reps made $14,000 to $50,000 in their first 12 weeks.</p>
+    <div class="cta-row" data-r style="--d:7">
+      <a class="pill big" href="https://calendar.app.google/nNnfCSTSmJgPRYr7A"><span class="dot"></span>Book a 15-minute call</a>
+      <a class="pill big line" href="#money">See the numbers</a>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  Sales partner of Fox Pest Control<i>✦</i>Daphne, Alabama<i>✦</i>Summer 2027<i>✦</i>Paid every two weeks<i>✦</i>Trained at the door<i>✦</i>Sales partner of Fox Pest Control<i>✦</i>Daphne, Alabama<i>✦</i>Summer 2027<i>✦</i>Paid every two weeks<i>✦</i>Trained at the door<i>✦</i>
+</div></div>
+
+<main>
+
+<section class="block shell">
+  <div class="tease">
+    <div class="ph full" data-r><img src="img/mirror.jpg" alt="A car wing mirror showing someone riding a scooter down a quiet neighborhood street"></div>
+    <div>
+      <p class="label" data-r>Last summer</p>
+      <h2 data-split style="margin-top:clamp(20px,3vw,38px)">Closer than it <em>appears.</em></h2>
+      <p class="lede" data-r style="margin-top:26px">One street. One summer. Keep scrolling.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="block shell">
+  <p class="label" data-r><b>01</b>What this is</p>
+  <p class="statement" data-scrub style="margin-top:clamp(28px,4vw,56px)">You knock. You pitch. You close. No desk.</p>
+  <p class="lede" data-r style="margin-top:clamp(36px,5vw,70px)">Sales partner of Fox Pest Control. You sell Fox's service.</p>
+  <div class="duo">
+    <figure><div class="ph full" data-r><img src="img/team-doors.jpg" alt="Three sales reps in Fox Pest Control polos giving a thumbs up outside a house"></div><figcaption class="cap">Out on the doors.</figcaption></figure>
+    <figure><div class="ph full" data-r style="--d:1"><img src="img/door-yes.jpg" alt="A homeowner signing up on a tablet at his front door" style="object-position:42% 50%"></div><figcaption class="cap">A yes.</figcaption></figure>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="block shell" id="money">
+  <p class="label" data-r><b>02</b>The money</p>
+  <div class="money-top" style="margin-top:clamp(28px,4vw,56px)">
+    <div class="giant" data-count="240" data-prefix="$" data-r>$240</div>
+    <div>
+      <h3 data-split>Start with <em>one door.</em></h3>
+      <p class="lede" data-r style="margin-top:18px">What one sale pays. An $800 account, 30% to you.</p>
+    </div>
+  </div>
+
+  <ul class="ladder" aria-label="What a first-year rep earns at three levels of sales">
+    <li class="rung" data-in>
+      <div class="sold"><b>$40,000 sold</b>about 50 accounts</div>
+      <div class="track" style="--w:26%"><i></i></div>
+      <div class="earn">$12,000<small>at 30%</small></div>
+    </li>
+    <li class="rung" data-in>
+      <div class="sold"><b>$85,000 sold</b>about 106 accounts</div>
+      <div class="track" style="--w:59%"><i></i></div>
+      <div class="earn">$27,200<small>at 32%</small></div>
+    </li>
+    <li class="rung" data-in>
+      <div class="sold"><b>$127,500 sold</b>about 160 accounts, two a day</div>
+      <div class="track" style="--w:100%"><i></i></div>
+      <div class="earn" style="color:var(--amber)">$45,900<small>at 36%</small></div>
+    </li>
+  </ul>
+
+  <div class="facts">
+    <div class="fact" data-r><b>$14,000 to $50,000</b><span>What new reps on our team earned in their first 12 weeks, low end to strongest.</span></div>
+    <div class="fact" data-r style="--d:1"><b>$38,700</b><span>Whole-team average over 12 weeks last year. Includes experienced reps.</span></div>
+    <div class="fact" data-r style="--d:2"><b>Every two weeks</b><span>Payday. Your rate climbs to 50% in year one.</span></div>
+  </div>
+  <p class="fine" data-r>First-year commission scale, at $800 an account. Nothing is guaranteed. Sell nothing, earn nothing.</p>
+</section>
+
+<section class="block shell hard">
+  <p class="label" data-r><b>03</b>The hard part</p>
+  <div class="hard-head" style="margin-top:clamp(28px,4vw,56px)">
+    <h2 data-split>Read this <em>before</em> you book.</h2>
+    <p class="lede" data-r>Better you hear it now.</p>
+  </div>
+  <ol class="truths">
+    <li data-in><span>10 am to 8 pm. Monday to Saturday.</span></li>
+    <li data-in><span>Gulf Coast heat. All day.</span></li>
+    <li data-in><span>Most doors say no.</span></li>
+    <li data-in><span>No hourly. No base.</span></li>
+    <li data-in><span>Coachable and don't quit? <em>Apply.</em></span></li>
+  </ol>
+</section>
+
+<section class="hx" id="trips" aria-label="Trips">
+  <div class="hx-pin">
+    <div class="hx-track">
+      <div class="panel intro">
+        <p class="label"><b>04</b>After the summer</p>
+        <h2>Then the summer <em>ends.</em></h2>
+        <p class="lede">The company pays for what comes next.</p>
+      </div>
+      <figure class="frame" style="margin:0">
+        <div class="ph full"><img src="img/port-dusk.jpg" alt="A harbor at dusk under a pink sky, seen from the deck of a cruise ship"></div>
+        <figcaption class="over"><b>You leave at <em>dusk.</em></b></figcaption>
+      </figure>
+      <div class="stop">
+        <div class="ph full"><img src="img/cabo-boat.jpg" alt="Two reps lying on the net of a catamaran with the Cabo San Lucas arch behind them"></div>
+        <div class="txt">
+          <div class="place">Cabo</div>
+          <p class="for">Every rep.</p>
+          <p class="paid">Paid for.</p>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="ph full"><img src="img/mexico-coati.jpg" alt="Two coatis crossing a jungle path at a resort in Mexico"></div>
+        <div class="txt">
+          <div class="place">Mexico</div>
+          <p class="for">Every rep who finishes the summer.</p>
+          <p class="paid">Paid for.</p>
+        </div>
+      </div>
+      <div class="stop earned">
+        <div class="ph full"><img src="img/rome-colosseum.jpg" alt="The team inside the Colosseum in Rome"></div>
+        <div class="txt">
+          <div class="place">Italy</div>
+          <p class="for">One trip abroad every year. Europe, Asia or Africa. Barcelona is next, for top performers and managers.</p>
+          <p class="paid">Paid for.</p>
+        </div>
+      </div>
+      <figure class="frame" style="margin:0">
+        <div class="ph full"><img src="img/overlook.webp" alt="Two friends sitting on a red rock ledge looking out over a canyon"></div>
+        <figcaption class="over"><b>The rest is <em>yours.</em></b><span>Your money. Your off season.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="block shell">
+  <p class="label" data-r><b>05</b>A week in Daphne</p>
+  <div class="spec" style="margin-top:clamp(28px,4vw,56px)">
+    <div>
+      <h2 data-split style="font-size:clamp(40px,6.2vw,100px)">Where you live. <em>When you work.</em></h2>
+      <p class="lede" data-r style="margin-top:26px">Gulf Coast. An hour from the beach.</p>
+      <figure style="margin:34px 0 0;max-width:420px">
+        <div class="ph full" data-r style="aspect-ratio:4/5"><img src="img/beach.jpg" alt="A rep on a Gulf Coast beach at sunset"></div>
+        <figcaption class="cap">Sunday.</figcaption>
+      </figure>
+    </div>
+    <div class="rows">
+      <div data-r><span class="k">Mon to Sat</span><span class="v">10 am to 8 pm.</span></div>
+      <div data-r><span class="k">Sunday</span><span class="v">Off.</span></div>
+      <div data-r><span class="k">Housing</span><span class="v">Furnished apartments at The Exchange at Daphne. $600 a month, optional. Your only cost.</span></div>
+      <div data-r><span class="k">When</span><span class="v">May to September. 12-week minimum. Year-round from March 2027.</span></div>
+      <div data-r><span class="k">You need</span><span class="v">18 or older. No experience. Car optional.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block shell trainer">
+  <p class="label" data-r><b>06</b>Who trains you</p>
+  <h2 data-split style="margin-top:clamp(28px,4vw,56px)">People who <em>still</em> knock doors.</h2>
+  <div class="who" style="margin-top:clamp(44px,7vw,110px)">
+    <div>
+      <div class="ph tall" data-r><img src="img/awards-night.webp" alt="A rep finding his seat at the Fox awards dinner in a ballroom"></div>
+      <p class="cap">The Fox awards night.</p>
+    </div>
+    <div>
+      <p class="quote" data-scrub>I tried this on a whim instead of welding. It put me years ahead and kept me out of med school. I've made $40,000 a month doing it. I still knock.</p>
+      <p class="by">ZACH HAWKINS &nbsp;·&nbsp; HAWKINS MARKETING GROUP</p>
+      <p class="lede" data-r style="margin-top:clamp(30px,4vw,54px)">The people training you still sell. In summer, each of them earns $30,000 to $50,000 a month from their own doors. One-page script, then we're at the door with you.</p>
+      <p class="lede" data-r style="margin-top:16px">Perform, and you run a team. Then your own branch.</p>
+    </div>
+  </div>
+
+  <div class="record">
+    <div class="n" data-r><span data-count="2000" data-comma="1">2,000</span><sup>+</sup></div>
+    <div class="who" style="grid-template-columns:1.2fr .8fr;align-items:end">
+      <div>
+        <h3 data-r>Accounts sold in <em>144 days.</em></h3>
+        <p class="lede" data-r style="margin-top:14px">Fox rep Cade Sunderland. Industry record. The ceiling, not the forecast.</p>
+      </div>
+      <div>
+        <div class="ph" data-r><img src="img/awards-stage.webp" alt="Cade Sunderland on stage holding a trophy at the Fox awards night"></div>
+        <p class="cap">Cade Sunderland at the Fox awards night.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block shell">
+  <p class="label" data-r><b>07</b>Straight answers</p>
+  <h2 data-split style="margin-top:clamp(28px,4vw,56px)">What people ask <em>before they book.</em></h2>
+  <div class="faq">
+    <details data-r open><summary>Is this a scam?</summary><p>You never pay us. You're a W-2 employee. Fox Pest Control is real. Look it up.</p></details>
+    <details data-r><summary>Do I pay for anything?</summary><p>No. Only rent, $600 a month, if you want team housing.</p></details>
+    <details data-r><summary>What if I don't sell anything?</summary><p>You don't get paid. That's why we train you at the door.</p></details>
+    <details data-r><summary>When do I get paid?</summary><p>Every two weeks.</p></details>
+    <details data-r><summary>What will my parents think?</summary><p>Have them call me. 208-751-3040.</p></details>
+    <details data-r><summary>Can I come for part of the summer?</summary><p>Twelve weeks minimum.</p></details>
+    <details data-r><summary>Do I need a car?</summary><p>No. It helps.</p></details>
+    <details data-r><summary>Do I have to recruit people?</summary><p>No. Referral pay is optional and separate.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="glow" aria-hidden="true" style="inset:auto -20% -50% auto"></div>
+  <p class="label" data-r style="position:relative"><b>08</b>Your move</p>
+  <h2 data-split style="position:relative;margin-top:clamp(22px,3vw,44px)">Fifteen minutes. <em>Then you decide.</em></h2>
+  <div class="final-foot" style="position:relative">
+    <div data-r>
+      <a class="pill big" href="https://calendar.app.google/nNnfCSTSmJgPRYr7A"><span class="dot"></span>Book a 15-minute call</a>
+      <p class="phone">To skip the initial screening, text <b>Sales</b> to <b>208-751-3040</b>.</p>
+    </div>
+    <ol class="steps" data-r style="--d:2">
+      <li>Pick a time.</li>
+      <li>Know your age and start date.</li>
+      <li>Fit? You get the script and a start date.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Hawkins Marketing Group is an independent sales partner of Fox Pest Control. Fox Pest Control is the provider of the service our team sells.</p>
+  <p>Earnings on this page are commission figures from our own team and from our first-year commission scale. They are examples, not promises. What you earn depends on what you sell.</p>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches && location.hash !== '#motion';
+  var hx = document.querySelector('.hx'), track = document.querySelector('.hx-track');
+  var wide = window.matchMedia('(min-width: 861px)');
+  function setFlat(){ hx.classList.toggle('flat', reduce || !wide.matches); if (hx.classList.contains('flat')) track.style.transform = ''; }
+  setFlat();
+  if (!('IntersectionObserver' in window)) return;
+  root.classList.add('js');
+  if (reduce) root.classList.add('calm');
+
+  // split headings into words that rise out of a mask
+  function split(el){
+    var n = 0;
+    (function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(ch){
+        if (ch.nodeType === 3){
+          var frag = document.createDocumentFragment();
+          ch.textContent.split(/(\s+)/).forEach(function(part){
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = 'w';
+            var i = document.createElement('span'); i.className = 'wi'; i.textContent = part; i.style.setProperty('--i', n++);
+            w.appendChild(i); frag.appendChild(w);
+          });
+          node.replaceChild(frag, ch);
+        } else if (ch.nodeType === 1) walk(ch);
+      });
+    })(el);
+  }
+  document.querySelectorAll('[data-split]').forEach(split);
+
+  // statements whose words light up as they cross the screen
+  var scrubs = [];
+  document.querySelectorAll('[data-scrub]').forEach(function(el){
+    var words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    var spans = words.map(function(t, i){
+      var s = document.createElement('span'); s.className = 'sw'; s.textContent = t; s.style.opacity = .14;
+      el.appendChild(s); if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+      return s;
+    });
+    scrubs.push({el: el, spans: spans});
+  });
+
+  // reveal on entering the viewport
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if (e.target.hasAttribute('data-count')) count(e.target);
+      e.target.querySelectorAll && e.target.querySelectorAll('[data-count]').forEach(count);
+      io.unobserve(e.target);
+    });
+  }, {threshold: .18, rootMargin: '0px 0px -8% 0px'});
+  document.querySelectorAll('[data-r],[data-split]:not([data-hero]),[data-in]').forEach(function(el){ io.observe(el); });
+  var hero = document.querySelector('[data-hero]');
+  function startHero(){ hero.classList.add('in'); }
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function(){ setTimeout(startHero, 120); }); setTimeout(startHero, 1400); }
+  else setTimeout(startHero, 200);
+
+  // numbers that count up once
+  function count(el){
+    if (el.dataset.done || reduce) return; el.dataset.done = 1;
+    var to = +el.dataset.count, pre = el.dataset.prefix || '', comma = el.dataset.comma, t0 = performance.now(), dur = 1700;
+    (function tick(now){
+      var p = Math.min(1, (now - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - p, 4)));
+      el.textContent = pre + (comma ? v.toLocaleString('en-US') : v);
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+
+  // scroll-linked work, one frame at a time
+  var bar = document.getElementById('progress'), ticking = false;
+  function clamp(v){ return Math.max(0, Math.min(1, v)); }
+  function update(){
+    ticking = false;
+    var vh = window.innerHeight, max = root.scrollHeight - vh;
+    bar.style.transform = 'scaleX(' + (max > 0 ? clamp(window.scrollY / max) : 0) + ')';
+    scrubs.forEach(function(s){
+      var r = s.el.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var p = clamp((vh * .86 - r.top) / (r.height + vh * .42)), lit = p * (s.spans.length + 2);
+      s.spans.forEach(function(sp, i){ sp.style.opacity = .14 + .86 * clamp(lit - i); });
+    });
+    if (!hx.classList.contains('flat')){
+      var hr = hx.getBoundingClientRect(), total = hx.offsetHeight - vh;
+      var hp = clamp(-hr.top / total), dist = Math.max(0, track.scrollWidth - window.innerWidth);
+      track.style.transform = 'translate3d(' + (-hp * dist) + 'px,0,0)';
+    }
+  }
+  function req(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', req, {passive: true});
+  window.addEventListener('resize', function(){ setFlat(); req(); });
+  wide.addEventListener && wide.addEventListener('change', function(){ setFlat(); req(); });
+  update();
+
+  // the hero light leans toward the pointer
+  var glow = document.querySelector('.hero .glow');
+  window.addEventListener('pointermove', function(e){
+    if (window.scrollY > window.innerHeight) return;
+    glow.style.setProperty('--gx', ((e.clientX / window.innerWidth - .5) * 70) + 'px');
+    glow.style.setProperty('--gy', ((e.clientY / window.innerHeight - .5) * 50) + 'px');
+  }, {passive: true});
+})();
+</script>
+</body>
+</html>
